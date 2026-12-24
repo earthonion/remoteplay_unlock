@@ -42,6 +42,15 @@ The scanner ignores hardcoded profiles and reads the running process. It writes:
 
 For example, firmware 12.00 produces `eboot_1200.bin`.
 
+No USB drive in the console? Point the scanner at `/data`, which is writable, before building:
+
+```sh
+sed -i.bak 's#/mnt/usb0/rp_prohibit#/data/rp_prohibit#' main.c
+```
+
+The results then land in `/data/rp_prohibit/`, so use that path in the `curl` commands below. This is
+how the 12.40 profile was scanned.
+
 With an FTP server running on the console, retrieve the results with:
 
 ```sh
